@@ -1,0 +1,12 @@
+tables/private/
+tables/*.csv
+tables/*.parquet
+tables/*.json
+representative_HnE/
+logs/
+qa/*.json
+__pycache__/
+*.DS_Store
+*.pyc
+*.parquet
+实验报告_本地完整版.md

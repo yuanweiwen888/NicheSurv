@@ -1,0 +1,11 @@
+metric,rule,role
+whole_or_center_focus,"Laplacian variance < 25 OR within-slide robust z <= -2.576",direct technical flag
+borderline_center_focus,"within-slide robust z <= -1.645",strict-tier supporting condition
+crop_tissue_fraction,"< 0.15",direct technical flag
+stain_saturation,"RGB saturation range < 8 OR > 120",direct technical flag
+brightness,"mean brightness > 245 / 255",direct technical flag
+H_E_stain,"absolute within-slide robust z > 3.5 for hematoxylin or eosin",direct technical flag
+fold_candidate,"dark tissue fraction > 0.55 AND very-dark pixel fraction > 0.15",direct technical flag candidate; not histology-confirmed
+member_confidence,"mean member confidence < 0.60 OR anchor confidence < 0.40",direct technical flag
+spatial_support,"edge count < 30 OR supported cell-type count < 2",strict tier only when paired with borderline focus
+low_cell_count,"cell count < 10",context only; no direct exclusion

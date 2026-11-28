@@ -1,0 +1,48 @@
+{
+  "study": "TCGA-LUAD cellular niche quality-control and fusion diagnosis",
+  "cohort": {
+    "patients": 100,
+    "baseline_neighborhoods": 8409,
+    "existing_features": {
+      "C": 6,
+      "S": 27,
+      "V_source": 512,
+      "V_used": "CONCH V1 PCA32"
+    },
+    "image_review_crop_um": 113,
+    "all_original_CellViT_and_CONCH_features_reused": true
+  },
+  "clustering": {
+    "knn_k": 15,
+    "leiden_resolution": 2.0,
+    "full_sample_seeds": [20261128, 20261129, 20261130, 20261131, 20261132, 20261133, 20261134, 20261135, 20261136, 20261137],
+    "patient_group_folds": 5,
+    "patient_out_seeds": [20261128, 20261129, 20261130, 20261131, 20261132],
+    "pca_seed": 20261119,
+    "patient_out_preprocessing": "Scalers, PCA and graphs fit on training patients; validation labels assigned by fixed weighted kNN vote from the training reference",
+    "methods": [
+      "E1 direct C/S/V feature concatenation",
+      "E2 equal-weight C/S/V similarity-graph fusion",
+      "E3 adaptive C/S/V similarity-graph fusion",
+      "C-only, S-only and V-only",
+      "equal-graph C+S, C+V and S+V ablations",
+      "cross-patient V-only KNN diagnostic"
+    ]
+  },
+  "qc": {
+    "loose": "Remove neighborhoods with at least two direct technical flags",
+    "moderate": "Remove neighborhoods with at least one direct technical flag",
+    "strict": "Moderate QC plus low spatial support when central focus is borderline",
+    "sparse_cell_count": "Cell count below 10 is context only and never triggers removal alone",
+    "direct_flags": [
+      "whole-field or central focus outlier",
+      "crop tissue fraction below 0.15",
+      "extreme saturation, brightness or H/E stain robust z-score",
+      "dark-fold candidate",
+      "low member or anchor segmentation confidence"
+    ],
+    "low_spatial_support": "Fewer than 30 adjacency edges or fewer than two supported cell types"
+  },
+  "outcome_labels_used_for_clustering_or_tuning": false,
+  "output_policy": "Public directory contains aggregate tables and charts only; patient-linked labels and H&E crops remain local/server-side"
+}

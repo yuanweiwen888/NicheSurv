@@ -31,7 +31,9 @@ def savefig(fig, stem):
     fig.tight_layout()
     fig.savefig(FIG / f'{stem}.png', dpi=300, bbox_inches='tight')
     fig.savefig(FIG / f'{stem}.pdf', bbox_inches='tight')
-    fig.savefig(FIG / f'{stem}.svg', bbox_inches='tight')
+    svg_path = FIG / f'{stem}.svg'
+    fig.savefig(svg_path, bbox_inches='tight')
+    svg_path.write_text('\n'.join(line.rstrip() for line in svg_path.read_text().splitlines()) + '\n')
     plt.close(fig)
 
 def main():
@@ -75,6 +77,8 @@ def main():
     allsum[allsum.method.isin(PRIMARY)].to_csv(PUB/'primary_method_summary.csv',index=False)
     ret.to_csv(PUB/'qc_retention_summary.csv',index=False)
     common.to_csv(PUB/'qc_common_row_agreement.csv',index=False)
+    qc_features=read('qc_feature_retained_removed.csv')
+    qc_features.to_csv(PUB/'qc_feature_retained_removed.csv',index=False)
 
     graph=gd.loc[gd.view.isin(['C','S','V','V_cross_patient'])].copy()
     graph.to_csv(PUB/'graph_diagnostics.csv',index=False)

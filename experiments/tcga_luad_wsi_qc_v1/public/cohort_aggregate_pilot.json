@@ -1,0 +1,21 @@
+{
+  "phase": "pilot",
+  "n_wsis": 20,
+  "readable_wsis": 20,
+  "normal_wsis": 13,
+  "review_wsis": 7,
+  "severe_wsis": 0,
+  "estimated_tissue_area_lower_mm2": 3188.8110914901918,
+  "possible_tissue_area_upper_mm2": 3669.663644464442,
+  "review_area_mm2": 47.04339498323242,
+  "review_area_pct_of_confident_tissue": 1.4752644052441548,
+  "auto_exclude_area_mm2": 0.0,
+  "auto_exclude_area_pct": 0.0,
+  "unassessable_low_signal_possible_area_mm2": 272.11173319972255,
+  "unassessable_pct_of_possible_tissue": 7.415168243285553,
+  "region_tiles": 31046,
+  "review_tiles": 220,
+  "low_signal_unassessed_tiles": 6883,
+  "auto_exclude_tiles": 0,
+  "quality_score_median": 48.32901916691225
+}

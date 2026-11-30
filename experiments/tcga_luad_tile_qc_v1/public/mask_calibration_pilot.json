@@ -1,0 +1,30 @@
+{
+  "pilot_size": 20,
+  "calibration_sample_per_group": 5,
+  "selection": {
+    "low_focus_candidate": "First five tiles from prior pilot with screening Laplacian variance <50, fine low-focus fraction >=0.75, and >=3 assessable fine subtiles; image review showed these were uniform gray scanner background.",
+    "typical_he_control": "Five eligible tiles sampled with pandas random_state=19."
+  },
+  "median_pixel_metrics_across_tiles": {
+    "low_focus_candidate": {
+      "rgb_saturation_median": 5.0,
+      "rgb_saturation_p90": 7.0,
+      "fraction_saturation_gt_12": 0.004,
+      "local_5x5_luminance_sd_median": 0.496,
+      "fraction_local_sd_gt_3": 0.0
+    },
+    "typical_he_control": {
+      "rgb_saturation_median": 54.0,
+      "rgb_saturation_p90": 87.7,
+      "fraction_saturation_gt_12": 0.943,
+      "local_5x5_luminance_sd_median": 16.272,
+      "fraction_local_sd_gt_3": 0.957
+    }
+  },
+  "locked_mask": {
+    "possible": "mean RGB <253 and ((saturation >8 and local 5x5 luminance SD >2) or (saturation >4 and mean RGB <240 and local SD >5))",
+    "confident": "mean RGB <253 and ((saturation >12 and local SD >3) or (mean RGB <220 and local SD >8))"
+  },
+  "full_pass_visual_audit": "A later chroma-only pass marked some pink/blue scanner backgrounds as strict blur candidates. This exposed the need to require texture along with color; final full-cohort counts use the refined color-plus-texture mask.",
+  "interpretation": "Small image-based calibration sample; thresholds are deliberately conservative, and low-signal but structured tissue remains reviewable."
+}

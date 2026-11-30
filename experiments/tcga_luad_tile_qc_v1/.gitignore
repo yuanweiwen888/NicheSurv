@@ -1,0 +1,11 @@
+private/
+__pycache__/
+*.pyc
+*.npz
+*.parquet
+*.csv.gz
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.svs

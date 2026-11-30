@@ -1,0 +1,58 @@
+{
+  "phase": "full",
+  "n_wsis": 100,
+  "readable_wsis": 100,
+  "wsi_status_counts": {
+    "正常": 90,
+    "需要复核": 10,
+    "严重异常": 0
+  },
+  "n_tiles": 583921,
+  "tile_state_counts": {
+    "background": 277789,
+    "eligible": 271947,
+    "review": 34185,
+    "exclude": 0
+  },
+  "tile_state_fraction": {
+    "background": 0.4757304498382487,
+    "eligible": 0.46572567179464347,
+    "review": 0.05854387836710788,
+    "exclude": 0.0
+  },
+  "confident_tissue_area_mm2": 14894.238813975588,
+  "possible_tissue_area_mm2": 15767.869491321875,
+  "area_by_state_mm2": {
+    "background": {
+      "confident": 5.471696202501413,
+      "possible": 9.417891643972522
+    },
+    "eligible": {
+      "confident": 14488.727303619495,
+      "possible": 15230.876288615587
+    },
+    "review": {
+      "confident": 400.03981415358993,
+      "possible": 527.5753110623166
+    },
+    "exclude": {
+      "confident": 0.0,
+      "possible": 0.0
+    }
+  },
+  "eligible_confident_area_fraction": 0.9727739352496757,
+  "review_confident_area_fraction": 0.026858694771177152,
+  "exclude_confident_area_fraction": 0.0,
+  "overlapping_review_reason_tile_counts": {
+    "blur": 2889,
+    "stain": 2047,
+    "foreign_color": 570,
+    "clear_hole": 408,
+    "exposure": 884,
+    "fold_dark": 1564,
+    "scan_stripe": 1178
+  },
+  "possible_scan_stripe_wsis": 8,
+  "review_fraction_threshold": 0.05,
+  "severe_exclude_area_fraction_threshold": 0.2
+}
